@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gemini Chat</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Login Screen -->
+        <section id="login-screen">
+            <div class="login-content">
+                <h1>Gemini Chat</h1>
+                <p class="tagline">Connect instantly with friends worldwide</p>
+                
+                <div class="login-options">
+                    <button id="google-signin-btn" class="btn-primary">
+                        <i class="fab fa-google"></i>
+                        Sign in with Google
+                    </button>
+                    
+                    <div class="divider">or</div>
+                    
+                    <div class="email-login-section">
+                        <input type="email" id="email-input" placeholder="Email address" class="auth-input">
+                        <input type="password" id="password-input" placeholder="Password" class="auth-input">
+                        <button id="email-signin-btn" class="btn-secondary">Sign In</button>
+                        <button id="register-btn" class="btn-link">Create Account</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Chat Screen -->
+        <section id="chat-screen">
+            <header class="chat-header">
+                <div class="search-bar">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" id="search-users" placeholder="Search users...">
+                </div>
+                
+                <div class="user-info">
+                    <img id="user-pic" src="" alt="Profile">
+                    <span id="user-name"></span>
+                </div>
+                
+                <button id="signout-btn" title="Sign Out">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </header>
+
+            <div class="chat-layout">
+                <aside class="sidebar">
+                    <div class="contacts-header">
+                        <h3>Contacts</h3>
+                        <button id="new-chat-btn" title="New Chat">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                    <div id="contacts-list" class="contacts-list"></div>
+                </aside>
+
+                <main class="chat-main">
+                    <div id="current-chat-header" class="current-chat-header">
+                        <span>Select a contact to start chatting</span>
+                    </div>
+                    <div id="messages-container" class="messages-container"></div>
+                    <form id="message-form" class="message-form">
+                        <div class="file-upload">
+                            <label for="file-input" class="file-label">
+                                <i class="fas fa-paperclip"></i>
+                            </label>
+                            <input type="file" id="file-input" accept=".jpg,.png,.pdf,.doc,.txt">
+                        </div>
+                        <input type="text" id="message-input" placeholder="Type a message..." autocomplete="off">
+                        <button type="submit" id="send-btn">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </main>
+            </div>
+        </section>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-storage.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
